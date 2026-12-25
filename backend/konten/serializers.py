@@ -1,5 +1,6 @@
 from django.utils import timezone
 from rest_framework import serializers
+from django.conf import settings
 
 from .models import (
     Agenda,
@@ -15,10 +16,13 @@ from .models import (
 def to_absolute_media_url(request, file_field):
     if not file_field:
         return None
-    url = file_field.url
-    if request is not None:
-        return request.build_absolute_uri(url)
-    return url
+    # Pakai path relatif agar browser otomatis mengikuti host/proxy aktif,
+    # atau ganti ke PUBLIC_BASE_URL (mis. http://localhost:8000) jika wajib absolut.
+    rel_url = file_field.url  # contoh: /media/berita/berita-1.jpg
+    public_base = getattr(settings, "PUBLIC_BASE_URL", "").rstrip("/")
+    if public_base:
+        return f"{public_base}{rel_url}"
+    return rel_url
 
 
 class ProfilSerializer(serializers.ModelSerializer):

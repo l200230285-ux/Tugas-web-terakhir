@@ -69,16 +69,27 @@ export type TautanItem = {
   urutan: number;
 };
 
+const SERVER_API_URL =
+  process.env.API_INTERNAL_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8000";
+
+const PUBLIC_API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+const DEFAULT_API_URL = "http://localhost:8000";
+
 export function getBaseApiUrl(): string {
   const isServer = typeof window === "undefined";
   const raw = isServer
     ? process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL
     : process.env.NEXT_PUBLIC_API_URL;
-  return (raw || "http://localhost:8000").replace(/\/+$/, "");
+  return (raw || DEFAULT_API_URL).replace(/\/+$/, "");
 }
 
 export async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> {
-  const url = `${getBaseApiUrl()}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = `${getBaseApiUrl()}${normalizedPath}`;
   const res = await fetch(url, {
     cache: "no-store",
     ...init,
