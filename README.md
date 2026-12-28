@@ -24,8 +24,8 @@
 ## Tabel Kontribusi
 | Anggota | Cakupan Kontribusi |
 | :--- | :--- |
-| `[Nama Anggota 1]` | `[Backend Django/DRF, Docker, Deployment, Dokumentasi]` |
-| `[Nama Anggota 2]` | `[Frontend Next.js, UI/UX, Integrasi API, Pengujian]` |
+| MUHAMMAD FADHLAN ABDILLAH | `[Backend Django/DRF, Docker, Deployment, Dokumentasi]` |
+| RAIHAN DAFFA ASY SYAUQI | `[Frontend Next.js, UI/UX, Integrasi API, Pengujian]` |
 
 ## Diagram Arsitektur
 ```text
